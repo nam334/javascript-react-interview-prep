@@ -6,9 +6,10 @@ import { toggleWishlist } from "../../store/wishlistSlice.js";
 import { addToCart, decreaseQuantity } from "../../store/cartSlice.js";
 import { EnhancedProductItem } from "../../hoc/withTopRated.jsx";
 import Sidebar from "../Sidebar/Sidebar.jsx";
-import type { CartItem, Product } from "../../types/product.js"; 
+import type { CartItem, Product, SortOption } from "../../types/product.js"; 
 import type { RootState } from "../../store/store.js";
 import { useProductFilters } from "../../hooks/useProductFilters.js";
+import { sortProducts } from "../../utils/utils.js";
 
 const Products = ({products } : {products: Product[]}) => {
   const themeContext = useContext(ThemeContext);
@@ -21,7 +22,7 @@ const Products = ({products } : {products: Product[]}) => {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]); 
   const [selectedRating, setSelectedRating] = useState<number | "">("");
   const [selectedPrice, setSelectedPrice] = useState<number>(0);
-  const [sortBy, setSortBy] = useState<string>("");
+  const [sortBy, setSortBy] = useState<SortOption>("");
 
   const dispatch = useDispatch();
   const {getAllPrices} = useProductFilters() 
@@ -76,14 +77,8 @@ const ratingHandler = (rating : number) => {
     if (selectedPrice === 0) matchesPrice = true;
     if (matchesCategory && matchesRating && matchesPrice) return product;
   });
-  let sortedProducts = [...finalFilteredProducts];
-  if (sortBy === "price-low-high")
-    sortedProducts.sort((a, b) => a.price - b.price);
-  else if (sortBy === "price-high-low")
-    sortedProducts.sort((a, b) => b.price - a.price);
-  else if (sortBy === "rating-high-low")
-    sortedProducts.sort((a, b) => b.rating.rate - a.rating.rate);
-
+  let sortedProducts = sortProducts(finalFilteredProducts, sortBy)
+  
   return (
     <>
       <Wrapper>

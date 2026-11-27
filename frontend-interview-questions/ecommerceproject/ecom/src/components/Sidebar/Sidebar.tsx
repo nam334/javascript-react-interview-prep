@@ -10,7 +10,7 @@ import {
   SortContainer,
   SortSelect,
 } from "./Sidebar.styles.js";
-import type { Product } from "../../types/product.js";
+import type { Product, SortOption } from "../../types/product.js";
 import { useProductFilters } from "../../hooks/useProductFilters.js";
 
 interface SidebarProps{
@@ -23,11 +23,11 @@ interface SidebarProps{
  clearFiltersHandler: () => void;
   maxPrice: string | number;
   minPrice : string | number;
-  sortBy : string;
-  setSortBy: React.Dispatch<React.SetStateAction<string>>;
+  sortBy : SortOption;
+  setSortBy:  React.Dispatch<React.SetStateAction<SortOption>>;
   selectedPrice: number;
  
-}
+} 
 const Sidebar = ({
   products,
   selectedCategories,
@@ -66,7 +66,7 @@ const Sidebar = ({
         {/* <SortLabel htmlFor="sort-products">Sort By:</SortLabel> */}
         {/* array of obj */}
         <SidebarTitle>Sort By:</SidebarTitle>
-        <SortSelect value={sortBy} onChange={(e : React.ChangeEvent<HTMLSelectElement>) => setSortBy(e.target.value)}>
+        <SortSelect value={sortBy} onChange={(e : React.ChangeEvent<HTMLSelectElement>) => setSortBy(e.target.value as SortOption)}>
           <option value="">Default</option>
           <option value="price-low-high">Price: Low to High</option>
           <option value="price-high-low">Price: High to Low</option>

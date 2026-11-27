@@ -14,3 +14,5 @@ export interface Product{
 export interface CartItem extends Product{
   qty: number
 }
+
+export type SortOption = "" | "price-low-high" | "price-high-low" | "rating-high-low"

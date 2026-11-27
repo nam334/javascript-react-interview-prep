@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1795176993578" clover="3.2.0">
-  <project timestamp="1795176993578" name="All files">
-    <metrics statements="85" coveredstatements="82" conditionals="32" coveredconditionals="23" methods="27" coveredmethods="27" elements="144" coveredelements="132" complexity="0" loc="85" ncloc="85" packages="5" files="8" classes="8"/>
+<coverage generated="1795796999508" clover="3.2.0">
+  <project timestamp="1795796999508" name="All files">
+    <metrics statements="94" coveredstatements="87" conditionals="38" coveredconditionals="24" methods="31" coveredmethods="29" elements="163" coveredelements="140" complexity="0" loc="94" ncloc="94" packages="5" files="8" classes="8"/>
     <package name="src">
       <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
       <file name="config.js" path="D:\frontend_mentorship2026\javascript-react-interview-prep\frontend-interview-questions\ecommerceproject\ecom\src\config.js">
@@ -116,14 +116,23 @@
       </file>
     </package>
     <package name="src.utils">
-      <metrics statements="5" coveredstatements="5" conditionals="0" coveredconditionals="0" methods="3" coveredmethods="3"/>
+      <metrics statements="14" coveredstatements="10" conditionals="6" coveredconditionals="1" methods="7" coveredmethods="5"/>
       <file name="utils.ts" path="D:\frontend_mentorship2026\javascript-react-interview-prep\frontend-interview-questions\ecommerceproject\ecom\src\utils\utils.ts">
-        <metrics statements="5" coveredstatements="5" conditionals="0" coveredconditionals="0" methods="3" coveredmethods="3"/>
+        <metrics statements="14" coveredstatements="10" conditionals="6" coveredconditionals="1" methods="7" coveredmethods="5"/>
         <line num="4" count="1" type="stmt"/>
         <line num="5" count="2" type="stmt"/>
         <line num="6" count="2" type="stmt"/>
         <line num="7" count="2" type="stmt"/>
         <line num="9" count="2" type="stmt"/>
+        <line num="13" count="1" type="stmt"/>
+        <line num="14" count="1" type="stmt"/>
+        <line num="15" count="1" type="cond" truecount="1" falsecount="1"/>
+        <line num="16" count="4" type="stmt"/>
+        <line num="17" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="18" count="0" type="stmt"/>
+        <line num="19" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="20" count="0" type="stmt"/>
+        <line num="22" count="1" type="stmt"/>
       </file>
     </package>
   </project>
