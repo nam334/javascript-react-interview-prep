@@ -23,15 +23,35 @@ app.listen(3000, () => {
   console.log("server running on port 3000");
 });
 
+//define variables for API caching demo
+let cachedProducts = null;
+let cacheTimestamp = null;
+
+//defining TTL
+const CACHE_TTL = 10 * 60 * 1000;
+//TTL is in miliseconds
+
 app.get("/products", async (req, res) => {
   try {
-    const response = await fetch("https://fakestoreapi.com/products");
-    if (!response.ok) throw new Error("Failed to fetch products");
-    const result = await response.json();
-    //set http caching response header
-    res.set("Cache-control", "public,max-age=600");
-    //send product data
-    res.json(result);
+    if (cachedProducts && Date.now() - cacheTimestamp < CACHE_TTL) {
+      console.log("Serving products from in-memory cache");
+      return res.json(cachedProducts);
+    } else {
+      console.log("Fetching products from Fake Store API");
+      const response = await fetch("https://fakestoreapi.com/products");
+      if (!response.ok) throw new Error("Failed to fetch products");
+      const result = await response.json();
+
+      //store the fetched result in cache
+      cachedProducts = result;
+      cacheTimestamp = Date.now();
+      // to chk if we get 200 status if data changes
+      // result[0].price = 999;
+      //set http caching response header
+      res.set("Cache-control", "public,max-age=600");
+      //send product data
+      res.json(result);
+    }
   } catch (error) {
     console.error(error);
     res.status(500).json({
