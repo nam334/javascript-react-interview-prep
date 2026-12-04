@@ -14,7 +14,7 @@ app.use(
     origin: "http://localhost:5173",
   }),
 );
-
+app.use(express.json());
 app.get("/", (req, res) => {
   res.send("Welcome to ShopEase Backend");
 });
@@ -58,4 +58,53 @@ app.get("/products", async (req, res) => {
       message: "Something went wrong while fetching products",
     });
   }
+});
+
+//creation of post endpoint
+
+app.post("/products", (req, res) => {
+  const newProduct = req.body;
+  if (!cachedProducts) cachedProducts = [];
+  cachedProducts.push(newProduct);
+  res.status(201).json(newProduct);
+});
+
+// NOte - Our GET endpoint fetches products from Fake Store API and stores them in cachedProducts.
+// Our POST endpoint adds a product to that same array.
+// So, for now, the new product exists only in our backend's memory.
+// It won't be permanently saved in Fake Store API or a database.
+
+//creating the PUT endpoint
+
+app.put("/products/:id", (req, res) => {
+  const id = req.params.id;
+  const updatedData = req.body;
+  const product = cachedProducts?.find((item) => item.id === Number(id));
+  if (!product) {
+    return res.status(404).json({
+      message: "Product not found",
+    });
+  }
+  const updatedCachedProducts = cachedProducts?.map((item) => {
+    if (item.id === Number(id)) return { ...product, ...updatedData };
+    else return item;
+  });
+  cachedProducts = updatedCachedProducts;
+  res.json(cachedProducts);
+});
+
+app.delete("/products/:id", (req, res) => {
+  const id = req.params.id;
+  const existingProduct = cachedProducts?.find(
+    (item) => item.id === Number(id),
+  );
+  if (!existingProduct)
+    return res.status(404).json({
+      message: "Product not found",
+    });
+  const updatedProducts = cachedProducts?.filter(
+    (item) => item.id !== Number(id),
+  );
+  cachedProducts = updatedProducts;
+  res.json(cachedProducts);
 });
