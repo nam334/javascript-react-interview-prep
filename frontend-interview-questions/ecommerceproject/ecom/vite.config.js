@@ -7,4 +7,7 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: "./src/setupTests.ts",
   },
+  build: {
+    manifest: "manifest.json",
+  },
 });
