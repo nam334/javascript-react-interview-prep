@@ -11,3 +11,8 @@ export const store = configureStore({
     cart: cartReducer,
   },
 });
+
+store.subscribe(() => {
+  const cart = store.getState().cart;
+  localStorage.setItem("cart", JSON.stringify(cart));
+});

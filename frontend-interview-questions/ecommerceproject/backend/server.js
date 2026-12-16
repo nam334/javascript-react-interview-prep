@@ -35,6 +35,7 @@ app.get("/products", async (req, res) => {
   try {
     if (cachedProducts && Date.now() - cacheTimestamp < CACHE_TTL) {
       console.log("Serving products from in-memory cache");
+      res.set("Cache-control", "public,max-age=600");
       return res.json(cachedProducts);
     } else {
       console.log("Fetching products from Fake Store API");

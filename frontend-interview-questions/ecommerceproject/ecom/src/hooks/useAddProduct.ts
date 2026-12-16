@@ -14,7 +14,7 @@ export async function addProduct(newProduct : Product): Promise<Product> {
         body: JSON.stringify(newProduct)
     })
 
-    if (!response.ok) {
+    if (!response.ok) { 
   throw new Error("Failed to add product");
 }
 return response.json();

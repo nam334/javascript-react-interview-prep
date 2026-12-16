@@ -1,7 +1,18 @@
 import { createSlice , type PayloadAction} from "@reduxjs/toolkit";
 import type { CartItem, Product } from "../types/product.js";
 
-const initialState: CartItem[] = [];
+
+//local storage 
+const getInitialCart = () : CartItem[] =>{
+  try{
+ const savedCart = localStorage.getItem("cart")
+ return savedCart ? JSON.parse(savedCart) as CartItem[] : []
+  }
+  catch{
+return []
+  }
+}
+const initialState =  getInitialCart()
 
 const cartSlice = createSlice({
   name: "cart", 
