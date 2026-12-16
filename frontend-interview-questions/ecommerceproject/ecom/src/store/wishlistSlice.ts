@@ -20,8 +20,11 @@ const wishlist = createSlice({
         state.push(productId);
       }
     },
+    setWishlist(state, action: PayloadAction<number[]>) {
+      return action.payload;
+    },
   },
 });
 
-export const { toggleWishlist } = wishlist.actions;
+export const { toggleWishlist, setWishlist } = wishlist.actions;
 export default wishlist.reducer;

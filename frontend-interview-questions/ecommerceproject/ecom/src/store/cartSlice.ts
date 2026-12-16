@@ -64,6 +64,10 @@ const cartSlice = createSlice({
         });
       }
     },
+      // Replaces the complete Redux cart with data loaded from IndexedDB
+    setCart(state, action: PayloadAction<CartItem[]>) {
+      return action.payload;
+    },
     // deleteFromCart(state, action : PayloadAction<number>) {
     //   //it will take id as input
     //   return state.filter((product) => product.id !== action.payload);
@@ -71,6 +75,8 @@ const cartSlice = createSlice({
   },
 });
 
-export const { addToCart, decreaseQuantity } =
+
+
+export const { addToCart, decreaseQuantity, setCart } =
   cartSlice.actions;
 export default cartSlice.reducer;
